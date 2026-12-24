@@ -104,6 +104,18 @@ const tests = {
       await p.context().close();
     }
   },
+  async 'hero leaves never cover the headline on desktop'(b) {
+    for (const [width, height] of [[900, 700], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+      const p = await open(b, { viewport: { width, height } });
+      const gap = await p.evaluate(() => {
+        const r = document.createRange(); r.selectNodeContents(document.querySelector('.hero h1'));
+        const text = Math.max(...[...r.getClientRects()].map(q => q.right));
+        return Math.min(...[...document.querySelectorAll('#heroArt path')].filter(e => !e.closest('[mask]')).map(e => e.getBoundingClientRect().left)) - text;
+      });
+      assert(gap > 0, `${width}x${height}: leaf overlaps the headline by ${-gap}px`);
+      await p.context().close();
+    }
+  },
 };
 (async () => {
   const browser = await chromium.launch();

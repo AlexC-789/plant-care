@@ -194,7 +194,7 @@ dialog[open]{animation:up .28s var(--ease)}
   .buy{grid-row:3;background:none;padding-block:28px 48px;grid-template-columns:auto auto 1fr}
   .price{font-size:48px}
   .hero .art{grid-row:1/5;grid-column:2;margin:0}
-  .hero .art svg{inset:40px 0 40px;height:calc(100% - 80px)}
+  .hero .art svg{inset:auto 0 40px;height:min(calc(100% - 80px),49vw,680px)}
   .hero .art::before{height:118px;background:linear-gradient(#b3c7d0,#dfeaee 14%,#eef5f7 74%,#fff 75%,#ccdce3 77%,#bfd2da)}
   .demo{padding-block:96px}.demo .sun{display:block;opacity:.55;height:644px}
   .demo .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto;column-gap:56px}
